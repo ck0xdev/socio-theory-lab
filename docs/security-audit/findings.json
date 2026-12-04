@@ -1,0 +1,101 @@
+[
+  {
+    "id": "SEC-001",
+    "title": "DOM Selector Crash / Unsanitized URL Fragment Input",
+    "severity": "low",
+    "verdict": "confirmed",
+    "status": "remediated",
+    "cwe": "CWE-20",
+    "affected_file": "src/components/socio-theory-lab-site.tsx",
+    "line_range": "143-167",
+    "source_trace": [
+      "Visitor navigates to URL with malformed fragment (e.g. /in#123 or /in#<invalid)",
+      "Prior releasePage() passed window.location.hash directly into document.querySelector<HTMLElement>(hash)",
+      "Uncaught DOMException aborted releasePage(), skipping subsequent setPlayHero(true) and setIsReadyForScroll(true) initialization in caller setTimeout blocks"
+    ],
+    "reproduction": "Open /in#123 or /in#a[b in a browser; document.querySelector threw SyntaxError inside releasePage().",
+    "remediation": "Replaced document.querySelector(hash) with decodeURIComponent(hash.slice(1)) + document.getElementById(...) wrapped in try/catch."
+  },
+  {
+    "id": "SEC-002",
+    "title": "Missing HTTP Security Headers & X-Powered-By Disclosure",
+    "severity": "low",
+    "verdict": "confirmed",
+    "status": "remediated",
+    "cwe": "CWE-693",
+    "affected_file": "next.config.ts",
+    "line_range": "3-47",
+    "source_trace": [
+      "Default Next.js 16.5.0 config emitted X-Powered-By: Next.js and lacked explicit security headers",
+      "Requests to /, /in, /us, /au lacked app-layer clickjacking, MIME-sniffing, Permissions-Policy, Referrer-Policy, HSTS, and frame/base CSP directives"
+    ],
+    "reproduction": "Inspect HTTP response headers on /in; verify presence of X-Powered-By and absence of X-Frame-Options/CSP/HSTS.",
+    "remediation": "Configured poweredByHeader: false and headers() in next.config.ts across /:path* setting X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy, Cross-Origin-Opener-Policy, Strict-Transport-Security, and Content-Security-Policy (verified live against next start)."
+  },
+  {
+    "id": "SEC-003",
+    "title": "Open Redirect via country Query Param, Geo Headers, or CountryRedirect",
+    "severity": "none",
+    "verdict": "rejected",
+    "status": "closed",
+    "cwe": "CWE-601",
+    "affected_file": "src/proxy.ts",
+    "line_range": "11-38",
+    "source_trace": [
+      "User supplies ?country=//evil.com or spoofed geo headers at /",
+      "isCountryCode() strictly validates against ['in', 'us', 'au'], rejecting arbitrary domains",
+      "resolveCountryFromIso() and resolveCountryFromTimezone() strictly map to 'in', 'us', or 'au' and redirect targets resolve relative to origin"
+    ],
+    "reproduction": "GET /?country=//evil.com fails isCountryCode() validation and does not redirect off-site (verified 200 status, no Location header).",
+    "remediation": "No open redirect vulnerability exists. Additional hygiene added in src/proxy.ts to construct URL against request.nextUrl.origin and strip processed ?country= param cleanly."
+  },
+  {
+    "id": "SEC-004",
+    "title": "XSS via dangerouslySetInnerHTML Preloader Script",
+    "severity": "none",
+    "verdict": "rejected",
+    "status": "closed",
+    "cwe": "CWE-79",
+    "affected_file": "src/app/layout.tsx",
+    "line_range": "68-92",
+    "source_trace": [
+      "SKIP_PRELOADER_SCRIPT is a static compile-time constant string literal",
+      "Only performs boolean checks on sessionStorage.getItem('stl_entered'), window.self !== window.top, and location.search.indexOf('preview=1') !== -1",
+      "No untrusted input reaches HTML/script execution sinks"
+    ],
+    "reproduction": "Inspect SKIP_PRELOADER_SCRIPT in src/app/layout.tsx; no template interpolation or sink injection exists.",
+    "remediation": "Safe as implemented; JSON-LD structured data added alongside also escapes '<' as '\\u003c'."
+  },
+  {
+    "id": "SEC-005",
+    "title": "Missing noreferrer on Outbound target='_blank' Links",
+    "severity": "informational",
+    "verdict": "confirmed",
+    "status": "remediated",
+    "cwe": "CWE-200",
+    "affected_file": "src/components/layout/site-header.tsx",
+    "line_range": "58-75",
+    "source_trace": [
+      "Outbound WhatsApp and Google Maps anchors across header, footer, hero, contact, location, and floating button used rel='noopener' without noreferrer",
+      "No Referrer-Policy header or metadata referrer policy was configured"
+    ],
+    "reproduction": "Inspect rel attributes on target='_blank' anchors and HTTP response headers.",
+    "remediation": "Standardized all outbound target='_blank' anchors to rel='noopener noreferrer' across all 6 components and configured Referrer-Policy: strict-origin-when-cross-origin in next.config.ts and layout.tsx."
+  },
+  {
+    "id": "SEC-006",
+    "title": "Secret Exposure, Data Breach Surface & Dependency CVEs",
+    "severity": "none",
+    "verdict": "rejected",
+    "status": "closed",
+    "cwe": "CWE-200",
+    "affected_file": "package.json",
+    "line_range": "1-30",
+    "source_trace": [
+      "Repository scanned across src/, public/, root configs, and git history for .env files, keys, API routes, databases, and PII stores",
+      "Zero secrets, zero database connections, zero authentication tokens, zero user PII forms exist; npm audit reported 0 vulnerabilities across 445 dependencies"
+    ],
+    "reproduction": "Run `npm audit --json` and scan tracked/untracked files and git history.",
+    "remediation": "Confirmed zero data-breach surface in codebase; enabled AVIF/WebP image optimization and 1-year minimumCacheTTL in next.config.ts for edge scalability."
+  }
+]

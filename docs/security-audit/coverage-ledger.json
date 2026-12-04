@@ -1,0 +1,30 @@
+{
+  "audit_target": "d:/Clients/SocioTheoryLab",
+  "framework": "Next.js 16.5.0 (App Router, Cache Components)",
+  "modules": [
+    { "path": "next.config.ts", "category": "config-headers", "status": "mapped" },
+    { "path": "src/proxy.ts", "category": "edge-routing", "status": "mapped" },
+    { "path": "src/lib/countries.ts", "category": "input-validation", "status": "mapped" },
+    { "path": "src/lib/errors.ts", "category": "error-handling", "status": "mapped" },
+    { "path": "src/lib/anime.ts", "category": "client-motion", "status": "mapped" },
+    { "path": "src/lib/gsap.ts", "category": "client-motion", "status": "mapped" },
+    { "path": "src/app/layout.tsx", "category": "root-layout-csp-xss", "status": "mapped" },
+    { "path": "src/app/page.tsx", "category": "entry-redirect", "status": "mapped" },
+    { "path": "src/app/in/page.tsx", "category": "static-page", "status": "mapped" },
+    { "path": "src/app/us/page.tsx", "category": "static-page", "status": "mapped" },
+    { "path": "src/app/au/page.tsx", "category": "static-page", "status": "mapped" },
+    { "path": "src/app/not-found.tsx", "category": "error-boundary", "status": "mapped" },
+    { "path": "src/app/error.tsx", "category": "error-boundary", "status": "mapped" },
+    { "path": "src/app/global-error.tsx", "category": "error-boundary", "status": "mapped" },
+    { "path": "src/components/socio-theory-lab-site.tsx", "category": "client-orchestrator", "status": "mapped" },
+    { "path": "src/components/ui/country-redirect.tsx", "category": "client-redirect", "status": "mapped" },
+    { "path": "src/components/ui/hero-webgl.tsx", "category": "client-webgl", "status": "mapped" },
+    { "path": "src/components/ui/preloader.tsx", "category": "client-ui", "status": "mapped" },
+    { "path": "src/components/ui/brand-logo.tsx", "category": "client-ui", "status": "mapped" },
+    { "path": "src/components/ui/floating-whatsapp.tsx", "category": "outbound-links", "status": "mapped" },
+    { "path": "src/components/layout/site-header.tsx", "category": "outbound-links", "status": "mapped" },
+    { "path": "src/components/layout/site-footer.tsx", "category": "outbound-links", "status": "mapped" },
+    { "path": "src/components/sections/*", "category": "ui-sections", "status": "mapped" },
+    { "path": "src/data/site-content.ts", "category": "static-data", "status": "mapped" }
+  ]
+}

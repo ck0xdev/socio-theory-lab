@@ -65,7 +65,7 @@ export function HeroSection({ onAnchorClick }: HeroSectionProps) {
             wrapperClassName="hero-logo-png"
             fallbackText="STL"
             alt="Socio Theory Lab — Ideas. Culture. Influence. Growth."
-            size={420}
+            size={480}
             priority
           />
         </div>

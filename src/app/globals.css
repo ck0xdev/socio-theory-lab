@@ -515,7 +515,7 @@ header.site-header.is-scrolled {
   align-items: center;
   justify-content: center;
   inline-size: 100%;
-  max-inline-size: 420px;
+  max-inline-size: 480px;
 }
 
 .hero-logo-png img {
@@ -1658,7 +1658,7 @@ footer.site-footer { padding-block: 3.5rem 2rem; border-block-start: 1px solid v
   .wrap { inline-size: min(1120px, calc(100% - 2.5rem)); }
   .roster-title { padding-inline-start: max(1.25rem, calc((100vw - 1120px) / 2)); }
   .hero { padding-block: 5.5rem 3.5rem; }
-  .hero-logo-png { max-inline-size: clamp(270px, 27vw, 360px); }
+  .hero-logo-png { max-inline-size: clamp(320px, 31vw, 430px); }
   .hero-metrics { margin-block-start: 1.75rem; padding-block-start: 1.25rem; }
   .phone-farm { min-block-size: clamp(315px, 42vh, 345px); }
   .phone { inline-size: clamp(128px, 10vw, 144px); min-block-size: 256px; }
@@ -1676,7 +1676,7 @@ footer.site-footer { padding-block: 3.5rem 2rem; border-block-start: 1px solid v
 @media (max-height: 820px) and (min-width: 961px) {
   .hero { padding-block: 4.75rem 2.5rem; }
   .hero-scroll-cue { display: none; }
-  .hero-logo-png { max-inline-size: clamp(240px, 24vw, 310px); }
+  .hero-logo-png { max-inline-size: clamp(285px, 28vw, 370px); }
   .shift-pin { padding-block: 4.5rem 1.15rem; }
   .shift-head { margin-block-end: 0.95rem; }
   .shift-meter { margin-block-start: 1.1rem; }
@@ -1739,7 +1739,7 @@ footer.site-footer { padding-block: 3.5rem 2rem; border-block-start: 1px solid v
   .hero-scroll-cue { display: none; }
   .hero { padding-block: 5.75rem 3.75rem; min-block-size: 100vh; min-block-size: 100svh; }
   .hero-grid { grid-template-columns: 1.2fr 0.8fr; gap: 1.75rem; }
-  .hero-logo-png { max-inline-size: clamp(190px, 26vw, 270px); }
+  .hero-logo-png { max-inline-size: clamp(230px, 31vw, 320px); }
   .hero-copy { max-inline-size: 680px; }
   .hero-metrics > div + div { border-inline-start: 1px solid var(--border-subtle); padding-inline-start: 1rem; }
 

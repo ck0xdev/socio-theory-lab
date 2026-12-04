@@ -26,7 +26,7 @@ export function SiteFooter({ footerRef, onAnchorClick }: SiteFooterProps) {
             </div>
             <p className="subtle">
               Charged with ideas. Powered by strategy. Brand building, content, and
-              performance marketing across India, the UAE, and remotely.
+              performance marketing across India and other global markets.
             </p>
           </div>
           <div className="footer-col">

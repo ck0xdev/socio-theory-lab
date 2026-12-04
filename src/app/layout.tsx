@@ -4,6 +4,7 @@ import { SmoothScroll } from "@/components/providers/smooth-scroll";
 import {
   getStructuredDataJson,
   SITE_DESCRIPTION,
+  SITE_KEYWORDS,
   SITE_NAME,
   SITE_TITLE,
   SITE_URL,
@@ -31,6 +32,8 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
+  keywords: SITE_KEYWORDS,
+  category: "Marketing & Advertising",
   applicationName: SITE_NAME,
   authors: [{ name: "Anshul Chokshi" }, { name: "Dhwani" }],
   creator: SITE_NAME,

@@ -36,6 +36,22 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "socio-theory-lab.vercel.app" }],
+        destination: "https://sociotheorylab.com/:path*",
+        permanent: true,
+      },
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.sociotheorylab.com" }],
+        destination: "https://sociotheorylab.com/:path*",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

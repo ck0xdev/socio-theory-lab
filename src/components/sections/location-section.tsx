@@ -12,9 +12,9 @@ export function LocationSection({ hoursState }: LocationSectionProps) {
       <div className="wrap split-layout">
         <div>
           <div className="section-head">
-            <h2>India, UAE &amp; Remote</h2>
+            <h2>India &amp; Other</h2>
             <p className="subtle">
-              Working with brands across India, the UAE, and remotely worldwide.
+              Working with brands across India and other global markets remotely.
             </p>
             <div className="rule" data-rule="" />
           </div>

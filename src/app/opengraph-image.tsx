@@ -76,8 +76,7 @@ export default async function OpenGraphImage() {
               color: "#B9C2D6",
             }}
           >
-            Brand building, content, and measurable growth across India, the UAE, the US,
-            and Australia.
+            Brand building, content, and measurable growth for ambitious brands worldwide.
           </div>
         </div>
         {logoSrc ? (

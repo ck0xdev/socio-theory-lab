@@ -7,9 +7,8 @@ export const NAV_LINKS = [
   { href: "#services", label: "Services" },
   { href: "#shift", label: "90 Days" },
   { href: "#work", label: "Results" },
-  { href: "#testimonials", label: "Clients" },
   { href: "#onboarding", label: "Process" },
-  { href: "#team", label: "Co Founder" },
+  { href: "#team", label: "Co Founders" },
   { href: "#faqs", label: "FAQs" },
   { href: "#location", label: "Location" },
 ] as const;
@@ -28,7 +27,7 @@ export const ROSTER_CLIENTS = [
   "Vastra Varan",
   "KalaPur Accessories",
   "Rabbary",
-  "Victoria Sports Academy UAE",
+  "Victoria Sports Academy",
   "Eshva Jewels",
   "Jhalak Jewels",
   "Luxur",
@@ -126,7 +125,7 @@ export const REVIEWS: readonly ReviewItem[] = [
   },
   {
     chip: "V",
-    author: "Victoria Sports Academy UAE",
+    author: "Victoria Sports Academy",
     excerpt:
       "Creative content that showcases our training sessions and coaching programs, helping us connect with more students and sports enthusiasts.",
     fullQuote:
@@ -214,7 +213,7 @@ export const FOUNDERS = [
   {
     name: "Dhwani",
     role: "Co-Founder · Vision Holder & HOD of Strategy",
-    bio: "Former lawyer turned mindset coach and brand-builder, Dhwani leads campaign strategy — sharp when needed, thoughtful always.",
+    bio: "Former lawyer turned Life & mindset coach and brand-builder, Dhwani leads campaign strategy — sharp when needed, thoughtful always.",
     image: "/assets/Dhwani.jpeg",
     imageWidth: 853,
     imageHeight: 1280,

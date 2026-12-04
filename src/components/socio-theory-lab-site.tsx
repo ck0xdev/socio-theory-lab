@@ -4,8 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useLenis } from "lenis/react";
 import type { Scope } from "animejs";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
-import { animate, createMotionScope, spring, stagger } from "@/lib/anime";
-import { REVIEWS, type ReviewItem } from "@/data/site-content";
+import { animate, createMotionScope, spring } from "@/lib/anime";
 import { Preloader } from "@/components/ui/preloader";
 import { CustomCursor } from "@/components/ui/custom-cursor";
 import { FloatingWhatsapp } from "@/components/ui/floating-whatsapp";
@@ -17,7 +16,6 @@ import { ArchetypesSection } from "@/components/sections/archetypes-section";
 import { ServicesSection } from "@/components/sections/services-section";
 import { ShiftSection } from "@/components/sections/shift-section";
 import { ResultsSection } from "@/components/sections/results-section";
-import { TestimonialsSection } from "@/components/sections/testimonials-section";
 import { OnboardingSection } from "@/components/sections/onboarding-section";
 import { TeamSection } from "@/components/sections/team-section";
 import { FaqsSection } from "@/components/sections/faqs-section";
@@ -89,19 +87,9 @@ export function SocioTheoryLabSite() {
   const shiftDayRef = useRef<HTMLElement>(null);
   const screenCursorRef = useRef<HTMLDivElement>(null);
 
-  const quotesSliderRef = useRef<HTMLDivElement>(null);
-  const reviewDialogRef = useRef<HTMLDialogElement>(null);
-  const dragDistRef = useRef(0);
-
-  const stageWordRef = useRef<HTMLDivElement>(null);
-  const stageTitleRef = useRef<HTMLHeadingElement>(null);
-  const stageNarrativeRef = useRef<HTMLParagraphElement>(null);
-  const stageOutcomeRef = useRef<HTMLSpanElement>(null);
-
   const animeScopeRef = useRef<Scope | null>(null);
   const enteredRef = useRef(false);
   const enterTimersRef = useRef<number[]>([]);
-  const onboardingTriggerRef = useRef<ScrollTrigger | null>(null);
 
   const [preloaderReady, setPreloaderReady] = useState(false);
   const [preloaderBuzzing, setPreloaderBuzzing] = useState(false);
@@ -116,10 +104,6 @@ export function SocioTheoryLabSite() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeNavId, setActiveNavId] = useState<string>("");
   const [isPublished, setIsPublished] = useState(false);
-  const [activeReviewDot, setActiveReviewDot] = useState(0);
-  const [activeReview, setActiveReview] = useState<ReviewItem>(REVIEWS[0]);
-  const [activeStepIdx, setActiveStepIdx] = useState(0);
-  const activeStepIdxRef = useRef(0);
   const [hoursState, setHoursState] = useState<{ day: number; open: boolean }>({
     day: -1,
     open: false,
@@ -185,24 +169,6 @@ export function SocioTheoryLabSite() {
             { to: 0.9, duration: 90, ease: "outQuad" },
             { to: 1, ease: spring({ stiffness: 420, damping: 22 }) },
           ],
-        });
-      });
-
-      self?.add("animateStageCopy", () => {
-        if (self.matches.reduceMotion) return;
-        const targets = [
-          stageWordRef.current,
-          stageTitleRef.current,
-          stageNarrativeRef.current,
-          stageOutcomeRef.current,
-        ].filter(Boolean) as HTMLElement[];
-        if (!targets.length) return;
-        animate(targets, {
-          y: { from: 8, to: 0 },
-          opacity: { from: 0, to: 1 },
-          duration: 340,
-          delay: stagger(40),
-          ease: "outQuad",
         });
       });
     });
@@ -388,8 +354,7 @@ export function SocioTheoryLabSite() {
       document.documentElement.classList.remove("has-cursor");
     };
 
-    const hoverSel =
-      "a, button, summary, .archetype, .quote-item, .process-pill-btn, .story-seg, .slider-dot, .review-close";
+    const hoverSel = "a, button, summary, .archetype";
     const onMouseOver = (e: MouseEvent) => {
       const target = e.target as Element | null;
       if (target?.closest(hoverSel)) ring.classList.add("is-active");
@@ -422,25 +387,6 @@ export function SocioTheoryLabSite() {
       window.clearTimeout(initTimer);
       window.clearInterval(interval);
     };
-  }, []);
-
-  const selectStep = useCallback((idx: number, fromClick: boolean) => {
-    if (fromClick && onboardingTriggerRef.current) {
-      const st = onboardingTriggerRef.current;
-      const targetProgress = (idx + 0.5) / 7;
-      const targetScroll = st.start + targetProgress * (st.end - st.start);
-      if (lenisRef.current) {
-        lenisRef.current.scrollTo(targetScroll, { duration: 0.75 });
-      } else {
-        window.scrollTo({ top: targetScroll, behavior: "smooth" });
-      }
-      return;
-    }
-
-    if (idx === activeStepIdxRef.current && !fromClick) return;
-    activeStepIdxRef.current = idx;
-    setActiveStepIdx(idx);
-    animeScopeRef.current?.methods.animateStageCopy?.();
   }, []);
 
   useGSAP(
@@ -607,28 +553,6 @@ export function SocioTheoryLabSite() {
         };
       });
 
-      mm.add(DESKTOP_SCRUB_QUERY, () => {
-        const st = ScrollTrigger.create({
-          trigger: "#onboardingPin",
-          start: "top top",
-          end: "+=240%",
-          pin: true,
-          scrub: 0.5,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-          onUpdate: (self) => {
-            const nextIdx = Math.min(6, Math.max(0, Math.floor(self.progress * 7)));
-            selectStep(nextIdx, false);
-          },
-        });
-        onboardingTriggerRef.current = st;
-
-        return () => {
-          onboardingTriggerRef.current = null;
-          st.kill();
-        };
-      });
-
       ScrollTrigger.batch("[data-reveal]", {
         start: "top 88%",
         end: "max",
@@ -740,137 +664,8 @@ export function SocioTheoryLabSite() {
       }
       ScrollTrigger.refresh();
     },
-    { scope: rootRef, dependencies: [isReadyForScroll, selectStep] },
+    { scope: rootRef, dependencies: [isReadyForScroll] },
   );
-
-  useEffect(() => {
-    const slider = quotesSliderRef.current;
-    const dialog = reviewDialogRef.current;
-    if (!slider || !dialog) return;
-
-    const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-
-    const getStep = () => {
-      const firstCard = slider.querySelector<HTMLElement>(".quote-item");
-      return firstCard ? firstCard.offsetWidth + 16 : 320;
-    };
-    const getSetWidth = () => REVIEWS.length * getStep();
-
-    const jumpInstant = (left: number) => {
-      const prevSnap = slider.style.scrollSnapType;
-      const prevBeh = slider.style.scrollBehavior;
-      slider.style.scrollSnapType = "none";
-      slider.style.scrollBehavior = "auto";
-      slider.scrollLeft = left;
-      void slider.offsetWidth;
-      slider.style.scrollSnapType = prevSnap;
-      slider.style.scrollBehavior = prevBeh;
-    };
-
-    let dragging = false;
-    let startX = 0;
-    let startLeft = 0;
-    let paused = false;
-
-    const syncDots = () => {
-      const step = getStep();
-      const setW = getSetWidth();
-      if (!dragging && setW > 0 && slider.scrollLeft >= setW + step * 0.25) {
-        jumpInstant(slider.scrollLeft - setW);
-      }
-      const idx =
-        setW > 0 ? Math.round((slider.scrollLeft % setW) / step) % REVIEWS.length : 0;
-      setActiveReviewDot(idx);
-    };
-
-    const slideNext = () => {
-      const step = getStep();
-      const setW = getSetWidth();
-      if (setW > 0 && slider.scrollLeft >= setW - 4) {
-        jumpInstant(slider.scrollLeft - setW);
-      }
-      slider.scrollBy({
-        left: step,
-        behavior: prefersReduced ? "auto" : "smooth",
-      });
-    };
-
-    const onPointerDown = (e: PointerEvent) => {
-      if (e.pointerType === "touch") return;
-      dragging = true;
-      dragDistRef.current = 0;
-      startX = e.clientX;
-      startLeft = slider.scrollLeft;
-      slider.classList.add("is-dragging");
-    };
-
-    const onPointerMove = (e: PointerEvent) => {
-      if (!dragging) return;
-      const dx = e.clientX - startX;
-      dragDistRef.current = Math.abs(dx);
-      const setW = getSetWidth();
-      let next = startLeft - dx;
-      if (next < 0) {
-        startLeft += setW;
-        next += setW;
-      } else if (next >= setW * 2 - slider.clientWidth) {
-        startLeft -= setW;
-        next -= setW;
-      }
-      slider.scrollLeft = next;
-    };
-
-    const endDrag = () => {
-      if (!dragging) return;
-      dragging = false;
-      slider.classList.remove("is-dragging");
-      syncDots();
-    };
-
-    const onMouseEnter = () => {
-      paused = true;
-    };
-    const onMouseLeave = () => {
-      paused = false;
-    };
-    const onFocusIn = () => {
-      paused = true;
-    };
-    const onFocusOut = () => {
-      paused = false;
-    };
-
-    slider.addEventListener("scroll", syncDots, { passive: true });
-    slider.addEventListener("pointerdown", onPointerDown);
-    window.addEventListener("pointermove", onPointerMove);
-    window.addEventListener("pointerup", endDrag);
-    window.addEventListener("pointercancel", endDrag);
-    slider.addEventListener("mouseenter", onMouseEnter);
-    slider.addEventListener("mouseleave", onMouseLeave);
-    slider.addEventListener("focusin", onFocusIn);
-    slider.addEventListener("focusout", onFocusOut);
-
-    const autoInterval = !prefersReduced
-      ? window.setInterval(() => {
-          if (!paused && !dragging && !dialog.open) slideNext();
-        }, 4200)
-      : undefined;
-
-    return () => {
-      if (autoInterval) window.clearInterval(autoInterval);
-      slider.removeEventListener("scroll", syncDots);
-      slider.removeEventListener("pointerdown", onPointerDown);
-      window.removeEventListener("pointermove", onPointerMove);
-      window.removeEventListener("pointerup", endDrag);
-      window.removeEventListener("pointercancel", endDrag);
-      slider.removeEventListener("mouseenter", onMouseEnter);
-      slider.removeEventListener("mouseleave", onMouseLeave);
-      slider.removeEventListener("focusin", onFocusIn);
-      slider.removeEventListener("focusout", onFocusOut);
-    };
-  }, []);
 
   const handleAnchorClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
@@ -907,41 +702,6 @@ export function SocioTheoryLabSite() {
         );
       }
     }
-  };
-
-  const handleReviewDotClick = (idx: number) => {
-    const slider = quotesSliderRef.current;
-    if (!slider) return;
-    const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    const firstCard = slider.querySelector<HTMLElement>(".quote-item");
-    const step = firstCard ? firstCard.offsetWidth + 16 : 320;
-    const setW = REVIEWS.length * step;
-    if (slider.scrollLeft >= setW) {
-      const prevSnap = slider.style.scrollSnapType;
-      const prevBeh = slider.style.scrollBehavior;
-      slider.style.scrollSnapType = "none";
-      slider.style.scrollBehavior = "auto";
-      slider.scrollLeft -= setW;
-      void slider.offsetWidth;
-      slider.style.scrollSnapType = prevSnap;
-      slider.style.scrollBehavior = prevBeh;
-    }
-    slider.scrollTo({
-      left: idx * step,
-      behavior: prefersReduced ? "auto" : "smooth",
-    });
-  };
-
-  const handleOpenReview = (review: ReviewItem) => {
-    if (dragDistRef.current > 6) return;
-    setActiveReview(review);
-    const dialog = reviewDialogRef.current;
-    if (!dialog || dialog.open) return;
-    try {
-      dialog.showModal();
-    } catch {}
   };
 
   return (
@@ -992,22 +752,7 @@ export function SocioTheoryLabSite() {
           onPublishClick={handlePublishClick}
         />
         <ResultsSection />
-        <TestimonialsSection
-          quotesSliderRef={quotesSliderRef}
-          reviewDialogRef={reviewDialogRef}
-          activeReviewDot={activeReviewDot}
-          activeReview={activeReview}
-          onOpenReview={handleOpenReview}
-          onSelectDot={handleReviewDotClick}
-        />
-        <OnboardingSection
-          activeStepIdx={activeStepIdx}
-          stageWordRef={stageWordRef}
-          stageTitleRef={stageTitleRef}
-          stageNarrativeRef={stageNarrativeRef}
-          stageOutcomeRef={stageOutcomeRef}
-          onSelectStep={selectStep}
-        />
+        <OnboardingSection />
         <TeamSection />
         <FaqsSection />
         <LocationSection hoursState={hoursState} />

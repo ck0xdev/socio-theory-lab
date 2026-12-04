@@ -13,9 +13,7 @@ export function ArchetypesSection() {
             </p>
             <div className="rule" data-rule="" />
           </div>
-          <h3 className="subtle" style={{ marginBlockStart: "1.5rem" }}>
-            Where does your brand stand today?
-          </h3>
+          <h3 className="about-prompt">Where does your brand stand today?</h3>
         </div>
         <div className="grid cards-2">
           <div className="archetype" data-reveal="">

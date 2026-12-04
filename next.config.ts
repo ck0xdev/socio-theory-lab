@@ -44,12 +44,6 @@ const nextConfig: NextConfig = {
         destination: "https://sociotheorylab.com/:path*",
         permanent: true,
       },
-      {
-        source: "/:path*",
-        has: [{ type: "host", value: "www.sociotheorylab.com" }],
-        destination: "https://sociotheorylab.com/:path*",
-        permanent: true,
-      },
     ];
   },
   async headers() {

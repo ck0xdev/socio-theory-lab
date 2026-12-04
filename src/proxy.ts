@@ -8,10 +8,7 @@ const GEO_HEADERS = [
   "x-country-code",
 ] as const;
 
-const LEGACY_HOSTS = new Set([
-  "socio-theory-lab.vercel.app",
-  "www.sociotheorylab.com",
-]);
+const LEGACY_HOSTS = new Set(["socio-theory-lab.vercel.app"]);
 
 export function proxy(request: NextRequest) {
   try {

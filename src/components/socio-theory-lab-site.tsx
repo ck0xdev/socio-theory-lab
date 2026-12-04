@@ -141,7 +141,7 @@ export function SocioTheoryLabSite() {
     }
     if (hashTarget) {
       if (activeLenis) {
-        activeLenis.scrollTo(hashTarget, { offset: -72, immediate: true });
+        activeLenis.scrollTo(hashTarget, { immediate: true });
       } else {
         hashTarget.scrollIntoView();
       }
@@ -677,7 +677,7 @@ export function SocioTheoryLabSite() {
     e.preventDefault();
     setMenuOpen(false);
     if (lenis) {
-      lenis.scrollTo(target, { offset: -72, duration: 1.4 });
+      lenis.scrollTo(target, { duration: 1.4 });
     } else {
       target.scrollIntoView({ behavior: "smooth" });
     }

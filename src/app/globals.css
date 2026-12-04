@@ -1427,8 +1427,9 @@ dialog.review-dialog::backdrop {
 }
 
 /* 17. Location */
-.hours-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.hours-header { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem 1rem; flex-wrap: wrap; }
 .hours-header h3 { margin: 0; }
+.hours-badges { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
 
 .hours-wrap { inline-size: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .hours { inline-size: 100%; border-collapse: collapse; margin-block: 0.75rem; font-variant-numeric: tabular-nums; font-size: 0.95rem; }
@@ -1447,6 +1448,14 @@ dialog.review-dialog::backdrop {
   border-radius: 6px;
   font-size: 0.85rem;
   font-weight: 600;
+}
+
+.badge-tz {
+  border-radius: 999px;
+  background: var(--gold-tint);
+  color: var(--gold2);
+  border: 1px solid var(--border-strong);
+  font-variant-numeric: tabular-nums;
 }
 
 .open { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }

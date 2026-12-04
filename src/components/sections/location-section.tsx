@@ -12,9 +12,9 @@ export function LocationSection({ hoursState }: LocationSectionProps) {
       <div className="wrap split-layout">
         <div>
           <div className="section-head">
-            <h2>India &amp; Other</h2>
+            <h2>India &amp; Other Countries</h2>
             <p className="subtle">
-              Working with brands across India and other global markets remotely.
+              Working with brands across India and other countries remotely.
             </p>
             <div className="rule" data-rule="" />
           </div>
@@ -27,15 +27,37 @@ export function LocationSection({ hoursState }: LocationSectionProps) {
         <div className="card" data-reveal="">
           <div className="hours-header">
             <h3>Working Hours</h3>
-            <span
-              id="hoursBadge"
-              className={`badge ${hoursState.open ? "open" : "closed"}`}
-            >
-              <span className="dot" />
-              <span id="hoursText">
-                {hoursState.open ? "Open now" : "Closed now"}
+            <div className="hours-badges">
+              <span
+                className="badge badge-tz"
+                title="Indian Standard Time (UTC+5:30)"
+              >
+                <svg
+                  width="13"
+                  height="13"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <polyline points="12 6 12 12 16 14" />
+                </svg>
+                <span>IST · India Time</span>
               </span>
-            </span>
+              <span
+                id="hoursBadge"
+                className={`badge ${hoursState.open ? "open" : "closed"}`}
+              >
+                <span className="dot" />
+                <span id="hoursText">
+                  {hoursState.open ? "Open now" : "Closed now"}
+                </span>
+              </span>
+            </div>
           </div>
           <div className="hours-wrap">
             <table className="hours" aria-label="Working hours">

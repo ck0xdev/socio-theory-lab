@@ -253,6 +253,142 @@ export const FAQS = [
   },
 ] as const;
 
+export type PackageTier = {
+  index: string;
+  name: string;
+  tagline: string;
+  prices: { us: string; au: string };
+  period: string;
+  idealFor: string;
+  included: readonly string[];
+  outcomes: readonly string[];
+  featured?: boolean;
+};
+
+export const RETAINER_PACKAGES: readonly PackageTier[] = [
+  {
+    index: "01",
+    name: "Launch",
+    tagline: "Build your online presence",
+    prices: { us: "$300", au: "A$425" },
+    period: "/ Month",
+    idealFor: "Startups, local businesses & personal brands starting their digital journey.",
+    included: [
+      "16 Content Pieces/Month (7 Reels | 3 Static | 3 Carousels | 3 Stories)",
+      "Instagram, Facebook",
+      "Content Strategy & Calendar",
+      "Script Guidance & Caption Writing",
+      "Hashtag Research & Scheduling",
+      "Monthly Performance Report",
+      "Meta Ads Management (10% of Ad Spend)",
+    ],
+    outcomes: [
+      "Professional Social Media Presence",
+      "Consistent Content",
+      "Improved Brand Awareness",
+      "Increased Engagement",
+    ],
+  },
+  {
+    index: "02",
+    name: "Growth",
+    tagline: "Grow your audience & generate leads",
+    prices: { us: "$399", au: "A$525" },
+    period: "/ Month",
+    idealFor: "Businesses ready to increase visibility and generate quality inquiries.",
+    included: [
+      "21 Content Pieces/Month (10 Reels | 3 Static | 4 Carousels | 4 Stories)",
+      "Instagram, Facebook, LinkedIn",
+      "Instagram DM Automation Setup",
+      "Content Strategy & Audience Research",
+      "Script Writing, Caption & Hashtag Research",
+      "Content Scheduling & Publishing",
+      "Monthly Analytics Report",
+      "Meta Ads Management (10% of Ad Spend)",
+    ],
+    outcomes: [
+      "Higher Reach",
+      "Better Engagement",
+      "More Profile Visits",
+      "Increased Leads & Inquiries",
+      "Stronger Brand Positioning",
+    ],
+  },
+  {
+    index: "03",
+    name: "Accelerate",
+    tagline: "Scale your brand with strategic marketing",
+    prices: { us: "$730", au: "A$1,050" },
+    period: "/ Month",
+    idealFor: "Established businesses that want authority, lead generation, and consistent growth.",
+    included: [
+      "29 Premium Content Pieces/Month (15 Reels | 4 Static | 5 Carousels | 5 Stories)",
+      "Instagram, Facebook, LinkedIn, YouTube",
+      "Website Management",
+      "Influencer Management",
+      "3 Reel Boosting Campaigns",
+      "Competitor Analysis (3 Competitors)",
+      "Detailed Monthly Analytics + Strategy Call",
+      "Meta Ads Management (5% of Ad Spend)",
+    ],
+    outcomes: [
+      "Strong Personal / Business Brand",
+      "Higher Quality Leads",
+      "Better Conversion Rate",
+      "Increased Website Traffic",
+      "Improved Brand Authority",
+    ],
+  },
+  {
+    index: "04",
+    name: "Empire",
+    tagline: "Your complete outsourced marketing team",
+    prices: { us: "$1,450", au: "A$2,100" },
+    period: "/ Month",
+    idealFor: "Businesses ready to dominate their industry through complete digital marketing.",
+    featured: true,
+    included: [
+      "30+ Premium Content Pieces/Month (20 Reels | 5 Carousels | 5 Stories)",
+      "Instagram, Facebook, LinkedIn, YouTube",
+      "Complete Website Management (3 Landing Pages)",
+      "Influencer Management",
+      "7 Reel Boosting Campaigns",
+      "Competitor Analysis (5 Competitors)",
+      "Advanced Performance Dashboard",
+      "Complete Meta Ads Management (Included)",
+    ],
+    outcomes: [
+      "Predictable Lead Generation",
+      "Premium Brand Positioning",
+      "Multi-Platform Growth",
+      "Higher Sales Opportunities",
+      "Complete Marketing Ecosystem",
+    ],
+  },
+];
+
+export const WEBSITE_PACKAGE = {
+  index: "05",
+  name: "Website",
+  tagline: "High-converting websites & custom digital builds",
+  prices: { us: "$175", au: "A$275" },
+  prefix: "Starting From",
+  idealFor: "Brands needing a fast, conversion-focused website or a tailored custom web build.",
+  quotationNote:
+    "Custom websites, multi-page builds, e-commerce, and advanced interactive features are scoped and quoted separately based on your exact requirements.",
+  included: [
+    "Responsive Starter Website / Landing Page",
+    "Mobile-First UI & Clean Navigation",
+    "On-Page SEO & Fast Load Performance",
+    "Lead Capture & WhatsApp / Contact Integration",
+  ],
+  outcomes: [
+    "Conversion-Ready Online Presence",
+    "Tailored Scope & Custom Quotation",
+    "Seamless Alignment With Paid & Organic Campaigns",
+  ],
+} as const;
+
 export const WORKING_HOURS = [
   { dayIndex: 1, day: "Monday", hours: "9:30 AM–7:30 PM" },
   { dayIndex: 2, day: "Tuesday", hours: "9:30 AM–7:30 PM" },

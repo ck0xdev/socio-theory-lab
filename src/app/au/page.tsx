@@ -4,5 +4,5 @@ import { getRegionalMetadata } from "@/lib/seo";
 export const metadata = getRegionalMetadata("au");
 
 export default function AustraliaHomePage() {
-  return <SocioTheoryLabSite />;
+  return <SocioTheoryLabSite country="au" />;
 }

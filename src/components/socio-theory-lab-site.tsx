@@ -15,7 +15,9 @@ import { RosterBar } from "@/components/sections/roster-bar";
 import { ArchetypesSection } from "@/components/sections/archetypes-section";
 import { ServicesSection } from "@/components/sections/services-section";
 import { ShiftSection } from "@/components/sections/shift-section";
+import { PackagesSection } from "@/components/sections/packages-section";
 import { ResultsSection } from "@/components/sections/results-section";
+import type { CountryCode } from "@/lib/countries";
 import { OnboardingSection } from "@/components/sections/onboarding-section";
 import { TeamSection } from "@/components/sections/team-section";
 import { FaqsSection } from "@/components/sections/faqs-section";
@@ -67,7 +69,12 @@ function getIstHoursState() {
   }
 }
 
-export function SocioTheoryLabSite() {
+type SocioTheoryLabSiteProps = {
+  country?: CountryCode;
+};
+
+export function SocioTheoryLabSite({ country = "in" }: SocioTheoryLabSiteProps) {
+  const showPackages = country === "us" || country === "au";
   const rootRef = useRef<HTMLDivElement>(null);
   const preloaderRef = useRef<HTMLDivElement>(null);
   const prePhoneRef = useRef<HTMLDivElement>(null);
@@ -732,6 +739,7 @@ export function SocioTheoryLabSite() {
         headerRef={headerRef}
         menuOpen={menuOpen}
         activeNavId={activeNavId}
+        showPackages={showPackages}
         onToggleMenu={() => setMenuOpen((prev) => !prev)}
         onCloseMenu={() => setMenuOpen(false)}
         onAnchorClick={handleAnchorClick}
@@ -751,6 +759,7 @@ export function SocioTheoryLabSite() {
           isPublished={isPublished}
           onPublishClick={handlePublishClick}
         />
+        {showPackages && <PackagesSection country={country} />}
         <ResultsSection />
         <OnboardingSection />
         <TeamSection />

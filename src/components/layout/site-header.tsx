@@ -8,6 +8,7 @@ type SiteHeaderProps = {
   headerRef: RefObject<HTMLElement | null>;
   menuOpen: boolean;
   activeNavId: string;
+  showPackages?: boolean;
   onToggleMenu: () => void;
   onCloseMenu: () => void;
   onAnchorClick: (e: MouseEvent<HTMLAnchorElement>, href: string) => void;
@@ -17,10 +18,18 @@ export function SiteHeader({
   headerRef,
   menuOpen,
   activeNavId,
+  showPackages = false,
   onToggleMenu,
   onCloseMenu,
   onAnchorClick,
 }: SiteHeaderProps) {
+  const navLinks = showPackages
+    ? [
+        ...NAV_LINKS.slice(0, 3),
+        { href: "#packages", label: "Packages" },
+        ...NAV_LINKS.slice(3),
+      ]
+    : NAV_LINKS;
   return (
     <header ref={headerRef} className="site-header" id="siteHeader">
       <div className="wrap nav">
@@ -45,7 +54,7 @@ export function SiteHeader({
             id="primaryMenu"
             aria-label="Primary"
           >
-            {NAV_LINKS.map((item) => (
+            {navLinks.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
